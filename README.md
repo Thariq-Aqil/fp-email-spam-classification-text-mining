@@ -15,7 +15,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Model terlatih disertakan di `models/spam_email_model.joblib`. Notebook eksperimen ada di `notebooks/email_spam_classification.ipynb`. File dataset tidak disertakan; unduh dari tautan Kaggle di bawah lalu unggah saat menjalankan notebook.
+Model terlatih disertakan di `models/spam_email_model.joblib`. Notebook eksperimen ada di `notebooks/email_spam_classification.ipynb`. File dataset tidak disertakan. Unduh dari tautan Kaggle di bawah lalu unggah saat menjalankan notebook.
 
 ## Struktur proyek
 
@@ -32,7 +32,7 @@ requirements.txt
 ## Fitur
 
 - Klasifikasi satu email melalui input teks atau contoh email.
-- Klasifikasi banyak email dari CSV. Kolom teks wajib; kolom label opsional. Hasil dapat diunduh kembali sebagai CSV.
+- Klasifikasi banyak email dari CSV. Kolom teks wajib, kolom label opsional. Hasil dapat diunduh kembali sebagai CSV.
 - Halaman evaluasi dengan perbandingan metrik tiga model, confusion matrix yang dapat dipilih untuk tiap model, dan grafik F1-score spam.
 - Halaman informasi proyek yang memuat dataset, jumlah data akhir, label, representasi teks, dan bahasa yang didukung.
 
@@ -61,7 +61,7 @@ CSV harus menyertakan satu kolom teks, misalnya `text`, `email`, atau `message`.
 
 ## Keterbatasan
 
-Dataset berisi email berbahasa Inggris yang telah mengalami pemrosesan awal. Model ditujukan untuk email berbahasa Inggris; hasil untuk Bahasa Indonesia atau sumber email lain belum dievaluasi.
+Dataset berisi email berbahasa Inggris yang telah mengalami pemrosesan awal. Model ditujukan untuk email berbahasa Inggris. Hasil untuk Bahasa Indonesia atau sumber email lain belum dievaluasi.
 
 ## Anggota Kelompok
 
