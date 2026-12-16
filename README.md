@@ -1,33 +1,49 @@
-# Klasifikasi Email Spam dan Ham
+# MailGuard — Klasifikasi Email Spam
 
-Proyek final text mining untuk mengklasifikasikan email menjadi **spam** atau **ham (email normal)** menggunakan TF-IDF dan machine learning.
+Aplikasi Streamlit untuk mengklasifikasikan email berbahasa Inggris sebagai **Spam** atau **Ham / Normal**. Tampilan aplikasi mengikuti desain desktop MailGuard di [Figma](https://relink-mind-37566131.figma.site/).
 
-## Dataset
+## Menjalankan aplikasi
 
-Dataset yang digunakan adalah [Spam Email Classification Dataset di Kaggle](https://www.kaggle.com/datasets/purusinghvi/email-spam-classification-dataset). Dataset gabungan ini berasal dari [2007 TREC Public Spam Corpus](https://plg.uwaterloo.ca/~gvcormac/treccorpus07/) dan [Enron-Spam Dataset](https://www2.aueb.gr/users/ion/data/enron-spam/).
+Persyaratan: Python 3.10–3.13. Jalankan perintah berikut dari folder proyek di PowerShell:
 
-Dataset tidak disimpan di repositori. Setelah mengunduh `combined_data.csv` dari Kaggle, unggah file tersebut langsung ke sesi Google Colab saat notebook meminta file. Label `1` berarti spam dan `0` berarti ham.
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Isi repositori
+Model terlatih disertakan di `models/spam_email_model.joblib`. Notebook eksperimen ada di `notebooks/email_spam_classification.ipynb`. File dataset tidak disertakan; unduh dari tautan Kaggle di bawah lalu unggah saat menjalankan notebook.
 
-- `notebooks/email_spam_classification.ipynb` — notebook eksperimen dengan output hasil training dan ringkasan hasil.
-- `models/spam_email_model.joblib` — pipeline TF-IDF dan Linear SVM untuk digunakan pada prototipe Streamlit.
-- `requirements.txt` — pustaka Python yang digunakan untuk analisis dan aplikasi Streamlit.
-- `.gitignore` — mengecualikan dataset dan file lokal yang tidak perlu dibagikan.
+## Struktur proyek
 
-## Cara menjalankan notebook
+```text
+.streamlit/config.toml
+app.py
+icons.py
+styles.css
+models/spam_email_model.joblib
+notebooks/email_spam_classification.ipynb
+requirements.txt
+```
 
-1. Buka notebook di folder `notebooks/` menggunakan Google Colab.
-2. Jalankan sel dari atas ke bawah.
-3. Saat diminta, unggah `combined_data.csv`.
-4. Notebook membersihkan data, menghapus duplikat, membagi data 80:20 secara stratified, lalu membandingkan Multinomial Naive Bayes, Logistic Regression, dan Linear SVM menggunakan TF-IDF.
-5. Model dengan F1-score spam tertinggi disimpan dan dapat diunduh dari Colab.
+## Fitur
 
-Model hasil training yang digunakan untuk prototipe tersedia di `models/spam_email_model.joblib`.
+- Klasifikasi satu email melalui input teks atau contoh email.
+- Klasifikasi banyak email dari CSV. Kolom teks wajib; kolom label opsional. Hasil dapat diunduh kembali sebagai CSV.
+- Halaman evaluasi dengan perbandingan metrik tiga model, confusion matrix yang dapat dipilih untuk tiap model, dan grafik F1-score spam.
+- Halaman informasi proyek yang memuat dataset, jumlah data akhir, label, representasi teks, dan bahasa yang didukung.
 
-## Hasil eksperimen
+## Dataset dan metodologi
 
-Setelah pembersihan dan deduplikasi, tersisa **83.373 email**. Hasil pada data uji:
+- Sumber: [Spam Email Classification Dataset — Kaggle](https://www.kaggle.com/datasets/purusinghvi/email-spam-classification-dataset/data).
+- Jumlah setelah pembersihan dan penghapusan duplikat: **83.373 email**.
+- Label: `1` = spam; `0` = ham / normal.
+- Fitur: TF-IDF dengan unigram dan bigram.
+- Algoritma yang dibandingkan: Multinomial Naive Bayes, Logistic Regression, dan Linear SVM.
+- Pembagian data: 80% latih dan 20% uji dengan stratifikasi.
+
+### Hasil pada data uji
 
 | Model | Accuracy | Precision Spam | Recall Spam | F1-score Spam |
 |---|---:|---:|---:|---:|
@@ -35,8 +51,12 @@ Setelah pembersihan dan deduplikasi, tersisa **83.373 email**. Hasil pada data u
 | Logistic Regression | 98,89% | 98,51% | 99,40% | 98,95% |
 | **Linear SVM** | **99,25%** | **99,02%** | **99,56%** | **99,29%** |
 
-Linear SVM menjadi model terbaik pada perbandingan ini dan disimpan sebagai pipeline TF-IDF plus classifier. Hasil ini berlaku untuk pembagian data uji dari dataset yang digunakan; belum mengukur performa pada email berbahasa Indonesia atau sumber email lain.
+Linear SVM dipakai oleh aplikasi. LinearSVC tidak menghasilkan probabilitas, sehingga aplikasi tidak menampilkan confidence score.
 
-## Catatan bahasa
+## Format CSV untuk klasifikasi massal
 
-Dataset berisi email berbahasa Inggris dan telah mengalami pemrosesan awal. Model hasil training ditujukan untuk teks berbahasa Inggris.
+CSV harus menyertakan satu kolom teks, misalnya `text`, `email`, atau `message`. Setiap baris berisi satu email. Kolom `label` boleh disertakan, tetapi aplikasi tidak memerlukannya untuk membuat prediksi. Batas ukuran berkas adalah 20 MB.
+
+## Keterbatasan
+
+Dataset berisi email berbahasa Inggris yang telah mengalami pemrosesan awal. Model ditujukan untuk email berbahasa Inggris; hasil untuk Bahasa Indonesia atau sumber email lain belum dievaluasi.
