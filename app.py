@@ -133,6 +133,10 @@ def set_tab(tab):
     st.session_state.tab = tab
 
 
+def set_matrix_model(model):
+    st.session_state.matrix_model = model
+
+
 def set_email(text):
     st.session_state.email = text
     st.session_state.checked = None
@@ -410,35 +414,52 @@ def classification_page():
 
 
 def evaluation_page():
-    st.html(f'<p class="banner">{icon("info", 19)}<span>Results on 16,675 test emails (20% of the dataset). '
-            'Linear SVM scored highest and is the model used by this app.</span></p>')
     with st.container(key="comparison_card"):
+        st.html(
+            '<div class="comparison-heading">'
+            + card_title("table-2", "Algorithm Comparison")
+            + f'<span class="best-model">{icon("trophy", 18, color="#83d7ea")}Best model: Linear SVM</span>'
+            + '</div>'
+            '<p class="evaluation-context">The English email dataset was split 80:20 using stratified sampling.</p>'
+        )
         rows = [[name, acc, pre, rec, f1]
                 for name, acc, pre, rec, f1 in EVALUATION]
-        st.html(card_title("table-2", "Algorithm Comparison")
-                + table(["Algorithm", "Accuracy", "Spam Precision", "Spam Recall", "Spam F1-score"],
-                        rows, "comparison"))
-    with st.container(key="matrix_card"):
-        st.html(card_title("grid-2x2", "Confusion Matrix"))
-        selected_model = st.radio(
-            "Choose a model for the confusion matrix",
-            options=list(CONFUSION_MATRICES),
-            key="matrix_model",
-            horizontal=True,
-            label_visibility="collapsed",
-        )
-        values = CONFUSION_MATRICES[selected_model]
-        rows = [
-            ["Ham / Normal", f"{values[0][0]:,}", f"{values[0][1]:,}"],
-            ["Spam", f"{values[1][0]:,}", f"{values[1][1]:,}"],
-        ]
         st.html(table(
-            ["Actual class", "Predicted Ham / Normal", "Predicted Spam"],
+            ["Algorithm", "Accuracy", "Spam Precision", "Spam Recall", "Spam F1-score"],
             rows,
-            "matrix",
+            "comparison",
         ))
-    with st.container(key="f1_card"):
-        st.html(card_title("chart-column", "Spam F1-score Comparison") + f1_comparison_chart())
+
+    matrix_column, f1_column = st.columns([1.12, 0.88], gap="large")
+    with matrix_column:
+        with st.container(key="matrix_card"):
+            st.html(card_title("grid-2x2", "Confusion Matrix"))
+            selected_model = st.session_state.matrix_model
+            with st.container(key="matrix_tabs", horizontal=True):
+                for index, model_name in enumerate(CONFUSION_MATRICES):
+                    st.button(
+                        model_name,
+                        key=f"matrix_tab_{index}",
+                        type="primary" if model_name == selected_model else "tertiary",
+                        width="stretch",
+                        on_click=set_matrix_model,
+                        args=(model_name,),
+                    )
+            values = CONFUSION_MATRICES[selected_model]
+            rows = [
+                ["Ham / Normal", f"{values[0][0]:,}", f"{values[0][1]:,}"],
+                ["Spam", f"{values[1][0]:,}", f"{values[1][1]:,}"],
+            ]
+            st.html(table(
+                ["Actual class", "Predicted Ham / Normal", "Predicted Spam"],
+                rows,
+                "matrix",
+            ))
+            st.html(f'<p class="matrix-caption">{escape(selected_model)} confusion matrix on the held-out test set (16,675 emails).</p>')
+
+    with f1_column:
+        with st.container(key="f1_card"):
+            st.html(card_title("chart-column", "Spam F1-score Comparison") + f1_comparison_chart())
 
 
 def about_page():
