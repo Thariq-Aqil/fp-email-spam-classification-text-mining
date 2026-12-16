@@ -62,3 +62,9 @@ CSV harus menyertakan satu kolom teks, misalnya `text`, `email`, atau `message`.
 ## Keterbatasan
 
 Dataset berisi email berbahasa Inggris yang telah mengalami pemrosesan awal. Model ditujukan untuk email berbahasa Inggris; hasil untuk Bahasa Indonesia atau sumber email lain belum dievaluasi.
+
+## Anggota Kelompok
+
+- Muhammad Razan Thariq Aqil (5052241025)
+- Juan Glori (5052241031)
+- Muhammad Kafanal Kafi (5052241039)
