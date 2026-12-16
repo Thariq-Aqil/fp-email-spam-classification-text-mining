@@ -2,6 +2,8 @@
 
 Aplikasi Streamlit untuk mengklasifikasikan email berbahasa Inggris sebagai **Spam** atau **Ham / Normal**. Tampilan aplikasi mengikuti desain desktop MailGuard di [Figma](https://relink-mind-37566131.figma.site/).
 
+**Coba aplikasi:** [MailGuard — Email Spam Classifier](https://fp-email-spam-classification-text-mining-mbyshhxo6jkvneihwvacv.streamlit.app/)
+
 ## Menjalankan aplikasi
 
 Persyaratan: Python 3.10–3.13. Jalankan perintah berikut dari folder proyek di PowerShell:
