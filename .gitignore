@@ -1,8 +1,10 @@
 # Dataset lokal, jangan commit file besar
 /combined_data.csv
 
-# Model hasil training
+# Abaikan model lain; model proyek ini diizinkan untuk dibagikan
 *.joblib
+!models/
+!models/spam_email_model.joblib
 
 # Python dan environment lokal
 __pycache__/

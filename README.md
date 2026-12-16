@@ -10,9 +10,10 @@ Dataset tidak disimpan di repositori. Setelah mengunduh `combined_data.csv` dari
 
 ## Isi repositori
 
-- `notebooks/email_spam_classification.ipynb` — notebook eksperimen dengan output hasil training.
+- `notebooks/email_spam_classification.ipynb` — notebook eksperimen dengan output hasil training dan ringkasan hasil.
+- `models/spam_email_model.joblib` — pipeline TF-IDF dan Linear SVM untuk digunakan pada prototipe Streamlit.
 - `requirements.txt` — pustaka Python yang digunakan untuk analisis dan aplikasi Streamlit.
-- `.gitignore` — mengecualikan dataset, model hasil training, dan file lokal.
+- `.gitignore` — mengecualikan dataset dan file lokal yang tidak perlu dibagikan.
 
 ## Cara menjalankan notebook
 
@@ -21,6 +22,8 @@ Dataset tidak disimpan di repositori. Setelah mengunduh `combined_data.csv` dari
 3. Saat diminta, unggah `combined_data.csv`.
 4. Notebook membersihkan data, menghapus duplikat, membagi data 80:20 secara stratified, lalu membandingkan Multinomial Naive Bayes, Logistic Regression, dan Linear SVM menggunakan TF-IDF.
 5. Model dengan F1-score spam tertinggi disimpan dan dapat diunduh dari Colab.
+
+Model hasil training yang digunakan untuk prototipe tersedia di `models/spam_email_model.joblib`.
 
 ## Hasil eksperimen
 
