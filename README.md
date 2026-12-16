@@ -4,6 +4,8 @@ Aplikasi Streamlit untuk mengklasifikasikan email berbahasa Inggris sebagai **Sp
 
 **Coba aplikasi:** [MailGuard - Email Spam Classifier](https://fp-email-spam-classification-text-mining-mbyshhxo6jkvneihwvacv.streamlit.app/)
 
+**Panduan penggunaan prototipe:** [PANDUAN_PENGGUNAAN.md](PANDUAN_PENGGUNAAN.md)
+
 ## Menjalankan aplikasi
 
 Persyaratan: Python 3.10–3.13. Jalankan perintah berikut dari folder proyek di PowerShell:
@@ -24,6 +26,7 @@ Model terlatih disertakan di `models/spam_email_model.joblib`. Notebook eksperim
 app.py
 icons.py
 styles.css
+PANDUAN_PENGGUNAAN.md
 models/spam_email_model.joblib
 notebooks/email_spam_classification.ipynb
 requirements.txt
