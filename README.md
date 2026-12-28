@@ -42,21 +42,21 @@ requirements.txt
 ## Dataset dan metodologi
 
 - Sumber: [Spam Email Classification Dataset — Kaggle](https://www.kaggle.com/datasets/purusinghvi/email-spam-classification-dataset/data).
-- Jumlah setelah pembersihan dan penghapusan duplikat: **83.373 email**.
+- Jumlah setelah pembersihan, penghapusan 3 teks berkonflik label (6 baris), dan penghapusan 72 duplikat identik: **83.370 email** (39.535 ham dan 43.835 spam).
 - Label: `1` = spam; `0` = ham / normal.
-- Fitur: TF-IDF dengan unigram dan bigram.
-- Algoritma yang dibandingkan: Multinomial Naive Bayes, Logistic Regression, dan Linear SVM.
-- Pembagian data: 80% latih dan 20% uji dengan stratifikasi.
+- Pembagian data: 80% latih (66.696 email) dan 20% uji *held-out* (16.674 email) dengan stratifikasi sebelum seluruh eksperimen pemodelan (*zero data leakage*).
+- Fitur: TF-IDF dengan unigram dan bigram (`sublinear_tf=True`), dipilih melalui studi ablasi 5-fold CV pada data latih; hyperparameter terbaik hasil tuning: `max_features=100.000`, `min_df=5`.
+- Validasi & Tuning: 5-fold `StratifiedKFold` Cross-Validation dan Grid Search khusus pada data latih untuk Multinomial Naive Bayes (`alpha=0.1`), Logistic Regression (`C=10.0`), dan Linear SVM (`C=2.0`).
 
-### Hasil pada data uji
+### Hasil pada data uji (16.674 email held-out)
 
-| Model | Accuracy | Precision Spam | Recall Spam | F1-score Spam |
-|---|---:|---:|---:|---:|
-| Multinomial Naive Bayes | 97,43% | 98,74% | 96,34% | 97,52% |
-| Logistic Regression | 98,89% | 98,51% | 99,40% | 98,95% |
-| **Linear SVM** | **99,25%** | **99,02%** | **99,56%** | **99,29%** |
+| Model | Accuracy | Precision Spam | Recall Spam | F1-score Spam | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Multinomial Naive Bayes | 97,56% | 99,13% | 96,20% | 97,64% | 0,9982 | 0,9979 |
+| Logistic Regression | 99,18% | 98,90% | 99,54% | 99,22% | 0,9992 | 0,9992 |
+| **Linear SVM** | **99,42%** | **99,22%** | **99,68%** | **99,45%** | **0,9993** | **0,9992** |
 
-Linear SVM dipakai oleh aplikasi. LinearSVC tidak menghasilkan probabilitas, sehingga aplikasi tidak menampilkan confidence score.
+Linear SVM (`C=2.0`, TF-IDF `(1, 2)`, `min_df=5`, `max_features=100.000`) dipakai oleh aplikasi. LinearSVC tidak menghasilkan probabilitas, sehingga aplikasi tidak menampilkan confidence score.
 
 ## Format CSV untuk klasifikasi massal
 

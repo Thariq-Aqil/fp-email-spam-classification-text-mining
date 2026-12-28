@@ -37,17 +37,17 @@ SAMPLE_EMAILS = {
                       "at our usual spot? Let me know if you're free!\n\nBest,\nAyu",
 }
 
-# Hasil evaluasi pada 16.675 email uji, disalin dari notebook email_spam_classification.ipynb
+# Hasil evaluasi pada 16.674 email uji (model hasil 5-fold CV & tuning di email_spam_classification.ipynb)
 EVALUATION = [  # algoritma, accuracy, precision (spam), recall (spam), F1 (spam)
-    ("Multinomial Naive Bayes", "97.43%", "98.74%", "96.34%", "97.52%"),
-    ("Logistic Regression", "98.89%", "98.51%", "99.40%", "98.95%"),
-    ("Linear SVM", "99.25%", "99.02%", "99.56%", "99.29%"),
+    ("Multinomial Naive Bayes", "97.56%", "99.13%", "96.20%", "97.64%"),
+    ("Logistic Regression", "99.18%", "98.90%", "99.54%", "99.22%"),
+    ("Linear SVM", "99.42%", "99.22%", "99.68%", "99.45%"),
 ]
 CONFUSION_MATRICES = {
     # Baris: kelas aktual (Ham, Spam); kolom: prediksi (Ham, Spam)
-    "Multinomial Naive Bayes": [[7800, 108], [321, 8446]],
-    "Logistic Regression": [[7776, 132], [53, 8714]],
-    "Linear SVM": [[7822, 86], [39, 8728]],
+    "Multinomial Naive Bayes": [[7833, 74], [333, 8434]],
+    "Logistic Regression": [[7810, 97], [40, 8727]],
+    "Linear SVM": [[7838, 69], [28, 8739]],
 }
 
 
@@ -420,7 +420,7 @@ def evaluation_page():
             + card_title("table-2", "Algorithm Comparison")
             + f'<span class="best-model">{icon("trophy", 18, color="#83d7ea")}Best model: Linear SVM</span>'
             + '</div>'
-            '<p class="evaluation-context">The English email dataset was split 80:20 using stratified sampling.</p>'
+            '<p class="evaluation-context">The English email dataset was split 80:20 using stratified sampling, with 5-fold cross-validation and hyperparameter tuning performed strictly on the training set.</p>'
         )
         rows = [[name, acc, pre, rec, f1]
                 for name, acc, pre, rec, f1 in EVALUATION]
@@ -455,7 +455,7 @@ def evaluation_page():
                 rows,
                 "matrix",
             ))
-            st.html(f'<p class="matrix-caption">{escape(selected_model)} confusion matrix on the held-out test set (16,675 emails).</p>')
+            st.html(f'<p class="matrix-caption">{escape(selected_model)} confusion matrix on the held-out test set (16,674 emails).</p>')
 
     with f1_column:
         with st.container(key="f1_card"):
@@ -466,12 +466,12 @@ def about_page():
     items = [
         ("Intended use", "English-language email"),
         ("Dataset", "Spam Email Classification Dataset from Kaggle"),
-        ("Final dataset size", "83,373 emails after cleaning and deduplication"),
+        ("Final dataset size", "83,370 emails after cleaning, conflict removal, and deduplication"),
         ("Labels", "1 = Spam, 0 = Ham / Normal"),
         ("Topic", "Classifying emails as spam or ham (legitimate email)"),
         ("Supported input", "A single English email or a CSV file with a column of English email text. "
                             "No labels are required."),
-        ("Text representation", "TF-IDF with unigrams and bigrams"),
+        ("Text representation", "TF-IDF with unigrams and bigrams (up to 100,000 features, min_df=5, sublinear TF)"),
         ("Algorithms compared", "<br>".join(row[0] for row in EVALUATION)),
     ]
     rows = "".join(f"<div><dt>{key}</dt><dd>{value}</dd></div>" for key, value in items)
